@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "name": "K-Swiss V8 - Masculino",
+    "price": 200,
+    "priceDiscount": 100,
+    "image": "/produc-image-1.jpeg",
+    "featured": true
+  },
+  {
+    "id": 2,
+    "name": "K-Swiss V8 - Masculino",
+    "price": 200,
+    "priceDiscount": null,
+    "image": "/produc-image-2.jpeg",
+    "featured": false
+  },
+  {
+    "id": 3,
+    "name": "Nike Air Max - Feminino",
+    "image": "/produc-image-3.jpeg",
+    "price": 350,
+    "priceDiscount": 280,
+    "featured": false
+  },
+  {
+    "id": 4,
+    "name": "K-Swiss V8 - Masculino",
+    "price": 200,
+    "priceDiscount": null,
+    "image": "/produc-image-4.jpeg",
+    "featured": false
+  },
+  {
+    "id": 5,
+    "name": "K-Swiss V8 - Masculino",
+    "price": 200,
+    "priceDiscount": 100,
+    "image": "/produc-image-5.jpeg",
+    "featured": true
+  },
+  {
+    "id": 6,
+    "name": "K-Swiss V8 - Masculino",
+    "price": 200,
+    "priceDiscount": null,
+    "image": "/produc-image-2.jpeg",
+    "featured": false
+  },
+  {
+    "id": 7,
+    "name": "K-Swiss V8 - Masculino",
+    "price": 200,
+    "priceDiscount": 100,
+    "image": "/produc-image-1.jpeg",
+    "featured": true
+  },
+  {
+    "id": 8,
+    "name": "K-Swiss V8 - Masculino",
+    "price": 200,
+    "priceDiscount": null,
+    "image": "/produc-image-2.jpeg",
+    "featured": false
+  },
+  {
+    "id": 9,
+    "name": "K-Swiss V8 - Masculino",
+    "price": 200,
+    "priceDiscount": 100,
+    "image": "/produc-image-1.jpeg",
+    "featured": false
+  },
+  {
+    "id": 10,
+    "name": "K-Swiss V8 - Masculino",
+    "price": 200,
+    "priceDiscount": null,
+    "image": "/produc-image-2.jpeg",
+    "featured": false
+  },
+  {
+    "id": 11,
+    "name": "K-Swiss V8 - Masculino",
+    "price": 200,
+    "priceDiscount": 100,
+    "image": "/produc-image-1.jpeg",
+    "featured": false
+  },
+  {
+    "id": 12,
+    "name": "K-Swiss V8 - Masculino",
+    "price": 200,
+    "priceDiscount": null,
+    "image": "/produc-image-2.jpeg",
+    "featured": false
+  }
+]
