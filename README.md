@@ -1,32 +1,17 @@
-# Loja Digital - Frontend
+# FakeStore Frontend
 
-Projeto frontend de uma plataforma de e-commerce desenvolvido em **React**, focado na construção de interfaces modernas, reutilização de componentes e experiência de navegação fluida.
+Interface web de e-commerce desenvolvida com **React** e **Vite**, utilizando **PrimeReact** para componentes de UI e **PrimeFlex** para estilização e responsividade.
 
----
-
-## Motivação
-
-Este é um projeto construido para o curso de Desenvolvimento Web Full Stack da Geração Tech 4.0, uma parceria entre o IEL Ceará e o Governo do Estado do Ceará.
-
-## Objetivo
-
-Este é um frontend de uma loja online com todas as funcionalidades de uma e-commerce:
--- Gestão de produtos;
--- Categorias;
--- Laçamentos de ofertas e descontos;
 
 ## Tecnologias Utilizadas
 
-* **React (Vite):** Biblioteca principal para construção da interface baseada em componentes e gerenciamento de estado.
-* **React Router DOM:** Gerenciamento de rotas SPA (Single Page Application), navegação dinâmica e tratamento de páginas inexistentes.
-* **Styled-Components:** Estilização modularizada via CSS-in-JS com suporte a variáveis globais de tema (`GlobalStyles`).
-* **PrimeReact & PrimeFlex:** Biblioteca de componentes ricos de interface e sistema de grid responsivo.
-* **PrimeIcons:** Conjunto de ícones utilizados na interface de busca, navegação e feedback visual.
+ **[React](https://react.dev)** + **[Vite](https://vitejs.dev)**
+ **[React Router](https://reactrouter.com)** (Roteamento e layouts compartilhados)
+ **[PrimeReact](https://primereact.org)** (Biblioteca de componentes)
+ **[PrimeFlex](https://primeflex.org)** (Utilitários CSS e Grid)
 
----
 
 # 2 - Estrutura de pastas
-
 
 ```
 ├── src/
@@ -90,8 +75,7 @@ O projeto foi estruturado priorizando a manutenibilidade e a experiência do usu
 
 ## Fonte de Dados e Preparação para Backend
 
-* **Consumo de Dados Locais:** Nesta etapa de entrega, a aplicação consome uma base de dados estruturada localmente em formato JSON (`src/data/products.json`), garantindo estabilidade, rapidez no carregamento e independência de conexão externa durante testes e avaliações.
-* **Arquitetura Pronta para API Externa / Backend:** A camada de serviços (`src/services`) e os componentes de listagem foram projetados seguindo o padrão REST utilizado por APIs de e-commerce como a **Fake Store API** (`fakestoreapi.com`). Assim que o **backend próprio** da aplicação for construído, a integração ocorrerá de forma direta apenas substituindo a origem dos dados locais pelas requisições HTTP reais, sem necessidade de refatorar os componentes visuais.
+* **Arquitetura Pronta para API Externa / Backend:** A camada de serviços (`src/services`) e os componentes de listagem foram projetados seguindo o padrão REST utilizado por APIs de e-commerce como a **Fake Store API** (`fakestoreapi.com`). 
 
 ---
 
@@ -99,7 +83,6 @@ O projeto foi estruturado priorizando a manutenibilidade e a experiência do usu
 
 As seguintes funcionalidades estão planejadas para implementação nas próximas etapas do desenvolvimento:
 
-* [ ] Construção e integração do **Backend próprio** (API RESTful para produtos, usuários e pedidos).
 * [ ] Implementação funcional do **Filtro de Busca** na barra superior e filtros por categoria/preço na listagem de produtos.
 * [ ] Desenvolvimento das telas e fluxos de **Cadastro e Autenticação (Login)**.
 * [ ] Implementação da página completa de **Detalhes do Produto** com galeria interativa e seleção de variações.
