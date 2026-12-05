@@ -5,6 +5,7 @@ import PageLayout from "../layouts/PageLayout";
 import NotFound from "../pages/NotFound";
 //import Produto from "../pages/Produto";
 import EmConstrucao from "../pages/EmConstrucao";
+import FeedBackForm from "../components/FeedBackForm";
 
 const Paths = () => {
     return (  
@@ -15,7 +16,8 @@ const Paths = () => {
                         <Route index element={<Home />} />
                         <Route path="/produtos" element={<Produtos/>}/>
                         <Route path="/produto/:id/:nome" element={<EmConstrucao />}/>
-
+                        <Route path="/FeedBackForm" element={<FeedBackForm />} />
+                        
                         {/* Rotas em construção */}
                         <Route path="/em-construcao" element={<EmConstrucao />} />
                         <Route path="/cadastro" element={<EmConstrucao />} />
