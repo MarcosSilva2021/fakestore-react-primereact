@@ -6,6 +6,11 @@ import { Rating } from 'primereact/rating';
 const ProductListing = ({ products }) => {
 
   const itemTemplate = ( product) => {
+
+    if (!product) {
+      return null;
+    }
+
     const header = (
       <img
         alt={product.title}
@@ -39,7 +44,11 @@ const ProductListing = ({ products }) => {
           footer={footer}
           className="h-full flex flex-column justify-content-between"
         >  
-          <Rating value={product.rating.rate} readOnly cancel={false}/>
+          <Rating 
+            value={product.rating?.rate ?? product.rating ?? 0} 
+            readOnly 
+            cancel={false}
+          />
         </Card>
       </div>
     );

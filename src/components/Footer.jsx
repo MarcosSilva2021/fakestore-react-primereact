@@ -2,6 +2,7 @@ import styled from "styled-components";
 import Logo from "./Logo";
 import FooterInfo from "./FooterInfo";
 
+
 // Importa os ícones das redes sociais da pasta src/assets
 import facebookIcon from "../assets/facebook.svg";
 import instagramIcon from "../assets/instagram.svg";
@@ -84,7 +85,7 @@ const Footer = () => {
   // Listas de links para cada uma das 3 colunas de informação
   const infoList1 = [
     { text: "Sobre Drip Store", link: "/em-construcao" },
-    { text: "Segurança", link: "/em-construcao" },
+    { text: "Feedback", link: "/FeedBackForm" },
     { text: "Wishlist", link: "/em-construcao" },
     { text: "Blog", link: "/em-construcao" },
     { text: "Trabalhe conosco", link: "/em-construcao" },
