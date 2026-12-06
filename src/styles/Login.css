@@ -1,0 +1,18 @@
+/* Fundo personalizado da tela de login */
+.login-container {
+  min-height: 85vh;
+  background: linear-gradient(135deg, #f9f8fe 0%, #edeafc 100%);
+}
+
+/* Card principal com borda superior em destaque */
+.login-card {
+  border-top: 4px solid var(--primary, #c92071);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Garante que o componente Password do PrimeReact preencha 100% da largura */
+.login-password,
+.login-password .p-icon-field,
+.login-password .p-password-input {
+  width: 100%;
+}
