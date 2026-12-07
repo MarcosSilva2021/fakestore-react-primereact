@@ -130,15 +130,26 @@ const Login = () => {
                 </Divider>
 
                 {/* botões socias opcionais */}
-                
+                <div className='flex justify-content-center gap-3'>
+                    <Button 
+                        type='button'
+                        icon="pi pi-google"
+                        rounded
+                        outlined
+                        aria-label='Login com Google'
+                    />
 
+                    <Button 
+                        type='button'
+                        icon="pi pi-facebook"
+                        rounded
+                        outlined
+                        aria-label='Login com Facebook'
+                    />
+                </div>
             </div>
-
-
         </div>
-
-
     );
-}
+};
  
 export default Login;
