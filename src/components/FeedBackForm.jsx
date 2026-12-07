@@ -44,17 +44,26 @@ const FeedbackForm = () => {
   };
 
   return (
-    <div className="surface-ground flex justify-content-center align-items-center py-6 px-3 min-h-screen">
-      {/* Componente Toast posicionado no canto superior direito */}
-      <Toast ref={toast} />
+    <div 
+      className="flex justify-content-center align-items-center py-6 px-3"
+      style={{
+        minHeight: '85vh',
+        background: 'linear-gradient(135deg, #f9f8fe 0%, #edeafc 100%)'
+      }}
+    >
+        {/* Componente Toast posicionado no canto superior direito */}
+        <Toast ref={toast} />
 
-      <div className="surface-card p-4 sm:p-6 shadow-4 border-round-xl w-full md:w-30rem">
+      <div 
+        className="surface-card p-4 sm:p-6 shadow-4 border-round-xl w-full md:w-30rem"
+        style={{borderTop: '4px solid var(--primary, #c92071)' }}
+      >
         
         {/* Cabeçalho */}
         <div className="text-center mb-3">
           <span
             className="text-xs font-bold uppercase tracking-wider"
-            style={{ color: 'var(--primary)' }}
+            style={{ color: 'var(--primary, #c92071)' }}
           >
             Atendimento Digital Store
           </span>
@@ -76,8 +85,11 @@ const FeedbackForm = () => {
             <label htmlFor="nome" className="font-semibold text-sm text-800">
               Nome completo
             </label>
-            <IconField iconPosition="left">
-              <InputIcon className="pi pi-user" />
+            <IconField iconPosition="left" className="relative flex align-items-center w-full">
+              <InputIcon 
+                  className="pi pi-user"
+                  style={{position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', marginTop: 0 }}
+              />
               <InputText
                 id="nome"
                 type="text"
@@ -85,6 +97,7 @@ const FeedbackForm = () => {
                 onChange={(e) => setNome(e.target.value)}
                 placeholder="Digite seu nome"
                 className="w-full"
+                style={{ height: '40px', paddingLeft: '2.5rem', fontSize: '15px' }}
               />
             </IconField>
           </div>
@@ -94,15 +107,19 @@ const FeedbackForm = () => {
             <label htmlFor="email" className="font-semibold text-sm text-800">
               E-mail
             </label>
-            <IconField iconPosition="left">
-              <InputIcon className="pi pi-envelope" />
+            <IconField iconPosition="left" className="relative flex align-items-center w-full" >
+              <InputIcon 
+                  className="pi pi-envelope"
+                  style={{position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', marginTop: 0 }} 
+               />
               <InputText
                 id="email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="seuemail@exemplo.com"
-                className="w-full"
+                className="w-full border-round-lg"
+                style={{height: '40px', paddingLeft: '2.5rem', fontSize: '15px'}}
               />
             </IconField>
           </div>
@@ -118,7 +135,8 @@ const FeedbackForm = () => {
               value={comentario}
               onChange={(e) => setComentario(e.target.value)}
               placeholder="Escreva sua opinião, dúvida ou sugestão..."
-              className="w-full"
+              className="w-full border-round-lg"
+              style={{padding: '12px 16px', fontSize: '15px' }}
               autoResize
             />
           </div>
@@ -129,10 +147,9 @@ const FeedbackForm = () => {
             label="Enviar Feedback"
             icon="pi pi-send"
             iconPos="right"
-            className="w-full py-3 font-bold mt-2"
-            style={{ backgroundColor: 'var(--primary)', borderColor: 'var(--primary)' }}
-          />
-          
+            className="w-full py-3 font-bold mt-2 border-round-lg"
+            style={{ backgroundColor: 'var(--primary)', borderColor: 'var(--primary, #c92071)' }}
+          />          
         </form>
       </div>
     </div>

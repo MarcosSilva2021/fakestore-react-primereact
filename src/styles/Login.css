@@ -10,9 +10,37 @@
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+/* Aumenta a altura dos inputs de login e senha */
+.login-card .p-inputtext,
+.login-password .p-password-input {
+  height: 40px;
+  padding: 0 16px;
+  font-size: 15px;
+  border-radius: 8px;
+}
+
 /* Garante que o componente Password do PrimeReact preencha 100% da largura */
 .login-password,
-.login-password .p-icon-field,
+.login-password .p-icon-field {
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Espaço extra à direita no imput da senha para o texto não interferir no ícone */
 .login-password .p-password-input {
   width: 100%;
+  padding-right: 44px;
+}
+
+/* Centraliza o ícone de mostrar/ocultar senha verticalmente dentro da caixa */
+.login-password .p-input-icon,
+.login-password svg {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-top: 0;
+  cursor: pointer;
 }

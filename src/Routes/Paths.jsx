@@ -6,6 +6,7 @@ import NotFound from "../pages/NotFound";
 //import Produto from "../pages/Produto";
 import EmConstrucao from "../pages/EmConstrucao";
 import FeedBackForm from "../components/FeedBackForm";
+import Login from "../pages/Login";
 
 const Paths = () => {
     return (  
@@ -17,11 +18,11 @@ const Paths = () => {
                         <Route path="/produtos" element={<Produtos/>}/>
                         <Route path="/produto/:id/:nome" element={<EmConstrucao />}/>
                         <Route path="/FeedBackForm" element={<FeedBackForm />} />
+                        <Route path="/login" element={<Login />} />
                         
                         {/* Rotas em construção */}
                         <Route path="/em-construcao" element={<EmConstrucao />} />
                         <Route path="/cadastro" element={<EmConstrucao />} />
-                        <Route path="/login" element={<EmConstrucao />} />
                         <Route path="/categorias" element={<EmConstrucao />} />
                         <Route path="/pedidos" element={<EmConstrucao />} />
 
