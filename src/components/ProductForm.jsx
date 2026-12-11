@@ -1,17 +1,32 @@
-import { useState, useRef } from "react";
+import { useState, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { InputText } from 'primereact/inputtext';
 import { InputNumber } from 'primereact/inputnumber';
+import { Dropdown } from 'primereact/dropdown';
 import { Button } from 'primereact/button';
+import { Divider } from 'primereact/divider';
 import { Toast } from 'primereact/toast';
+import { useProducts } from '../contexts/ProductContext';
 
-const ProductForm = ({ onAddProduct }) => {
+const ProductForm = () => {
 
     const [title, setTitle] = useState('');
     const [price, setPrice] = useState(null);
     const [image, setImage] = useState('');
     const [category, setCategory] = useState('');
     
+    // traz a função direto do ProductContext (que já salva no estado e no localStorage)
+    const { addProduct } = useProducts();
+    const navigate = useNavigate();
+    
     const toast = useRef(null);
+
+    const categorias = [
+        { label: 'Roupas Masculinas', value: "men's clothing" },
+        { label: 'Roupas Femininas', value: "women's clothing" },
+        { label: 'Joias e Acessórios', value: 'jewelery' },
+        { label: 'Eletrônicos', value: 'electronics' },
+    ]
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -36,8 +51,8 @@ const ProductForm = ({ onAddProduct }) => {
             rating: { rate: 5, count: 1}, //  Evita erros no <Rating />
         };
 
-        // Envia o produto criado para o componente pai (Produtos.jsx)
-        onAddProduct(novoProduto);
+        // Salva no Contexto + localStorage
+        addProduct(novoProduto);
 
         toast.current.show({
             severity: 'success',
@@ -54,8 +69,13 @@ const ProductForm = ({ onAddProduct }) => {
     };
 
     return (  
-        <div className="surface-card p-4 shadow-2 border-round-lg mb-4">
+        <div className="surface-ground flex justify-content-center align-items-center py-6 px-3 min-h-screen">
             <Toast ref={toast} />
+
+            <div>
+
+            </div>
+            
             <h3 className="mt-0 mb-3 text-900">Adicionar Novo Produto</h3>
 
             <form onSubmit={handleSubmit} className="grid formgrid align-items-end">
