@@ -21,10 +21,13 @@ const GlobalSyles = createGlobalStyle`
   }
 
   * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
     font-family: 'Inter', Arial, Helvetica, sans-serif;
+  }
+
+    html, body, h1, h2, h3, h4, p, ul, ol, li, figure {
+    margin: 0;
+    padding: 0;
   }
 
   body {
@@ -36,6 +39,12 @@ const GlobalSyles = createGlobalStyle`
   button {
     cursor: pointer;
   }
+
+  .p-inputnumber,
+  .p-inputnumber-input {
+    width: 100%;
+  }
+
 `;
  
 export default GlobalSyles;
