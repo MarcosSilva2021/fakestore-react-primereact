@@ -196,7 +196,7 @@ const Header = () => {
                     <li><NavLink to="/">Home</NavLink></li>
                     <li><NavLink to="/produtos">Produtos</NavLink></li>
                     <li><NavLink to="/categorias">Categorias</NavLink></li>
-                    <li><NavLink to="/pedidos">Meus Pedidos</NavLink></li>
+                    <li><NavLink to="/novoproduto">Cadastrar Produtos</NavLink></li>
                 </ul>
             </nav>
         </HeaderContainer>
