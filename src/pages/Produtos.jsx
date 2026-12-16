@@ -1,29 +1,12 @@
-import { useEffect, useState } from "react";
-import { API } from "../services";
-import ProductListing from "../components/ProductListing";
+import { useContext } from "react";
+import { ProductContext } from "../contexts/ProductContext.jsx"; 
+import ProductListing from "../components/ProductListing.jsx";
 
 const Produtos = () => {
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  async function buscarProdutos() {
-    try {
-      const response = await API.get("/products");
-      setProducts(response.data);
-      
-    } catch (error) {
-      console.error("Erro ao buscar produtos:", error);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    buscarProdutos();    
-  }, []);
+  const {products, loading} = useContext(ProductContext);  
 
   return (
-    <main>
+    <main className="p-4">
       <h1>Produtos</h1>
       {loading ? (
         <p>Carregando produtos...</p>

@@ -1,11 +1,11 @@
-import { createContext, useState, useEffect, useContext, Children } from "react";
+import { createContext, useState, useEffect, useContext } from "react";
 import { API } from "../services";
 
-const ProductContext = createContext();
+export const ProductContext = createContext();
 
-const STORAGE_KEY = "digitaal_store_produtos_local";
+const STORAGE_KEY = "digital_store_produtos_local";
 
-export const ProductProvider = ( { Children }) => {
+export const ProductProvider = ( { children }) => {
 
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -45,9 +45,8 @@ export const ProductProvider = ( { Children }) => {
 
     return (
         <ProductContext.Provider value={{products, loading, addProduct}}>
-            {Children}
+            {children}
         </ProductContext.Provider>
     );
 };
 
-export const useProducts = () => useContext(ProductContext);
