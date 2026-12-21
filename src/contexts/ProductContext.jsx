@@ -3,6 +3,8 @@ import { API } from "../services";
 
 export const ProductContext = createContext();
 
+export const useProducts = () => useContext(ProductContext);
+
 const STORAGE_KEY = "digital_store_produtos_local";
 
 export const ProductProvider = ( { children }) => {
@@ -49,4 +51,6 @@ export const ProductProvider = ( { children }) => {
         </ProductContext.Provider>
     );
 };
+
+
 
