@@ -10,12 +10,12 @@ const Home = () => {
 
   return (
     <div className="flex flex-column gap-6 pb-6">
-      <CarouselBanner />
+      <CarouselBanner products={products} />
       <div className="px-3 md:px-6 flex flex-column gap-6">
-        <FeaturedCollections />
+        <FeaturedCollections products={products}/>
         <CategoryIcons />
         <TrendingProducts products={products} loading={loading} />
-        <SpecialOffer />
+        <SpecialOffer products={products}/>
       </div>
     </div>
   );
