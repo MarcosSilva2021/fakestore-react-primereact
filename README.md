@@ -1,41 +1,60 @@
 # FakeStore Frontend
 
-Interface web de e-commerce desenvolvida com **React** e **Vite**, utilizando **PrimeReact** para componentes de UI e **PrimeFlex** para estilização e responsividade.
+Aplicação web de e-commerce desenvolvida em **React**, utilizando **PrimeReact** e **PrimeFlex** para construção de interfaces responsivas, padronizadas e modulares. O projeto consome dados da Fake Store API integrados à persistência local (`localStorage`) para gerenciamento de catálogo de produtos.
 
 
 ## Tecnologias Utilizadas
 
- **[React](https://react.dev)** + **[Vite](https://vitejs.dev)**
- **[React Router](https://reactrouter.com)** (Roteamento e layouts compartilhados)
- **[PrimeReact](https://primereact.org)** (Biblioteca de componentes)
- **[PrimeFlex](https://primeflex.org)** (Utilitários CSS e Grid)
+- **React** (Hooks, Context API) + **Vite** 
+- **React Router DOM** (Navegação e rotas dinâmicas)
+- **PrimeReact** (`Card`, `Carousel`, `DataView`, `Rating`, `Button`, `Tag`)
+- **PrimeFlex** & **PrimeIcons** (Sistema de grid, utilitários CSS e ícones)
+- **Axios / Fetch API** (Integração com serviços externos)
+- **LocalStorage** (Persistência de produtos cadastrados localmente)
 
 
-# 2 - Estrutura de pastas
+# 2 - Estrutura do Projeto
 
+```text
+src/
+├── components/
+│   ├── home/
+│   │   ├── CarouselBanner.jsx       # Banner rotativo principal com controle de estado
+│   │   ├── FeaturedCollections.jsx  # Cards de coleções em destaque
+│   │   ├── CategoryIcons.jsx        # Atalhos visuais por categoria
+│   │   ├── TrendingProducts.jsx     # Vitrine de produtos em alta
+│   │   └── SpecialOffer.jsx         # Seção de oferta especial
+│   ├── ProductCard.jsx              # Card de produto (imagem, nome, avaliação e preço/desconto)
+│   └── ProductListing.jsx           # Grid responsivo com paginação via DataView
+├── contexts/
+│   └── ProductContext.jsx           # Gerenciamento global de estado (API + localStorage)
+├── pages/
+│   └── Home.jsx                     # Página inicial orquestrando as seções modulares
+└── services/
+    └── index.js                     # Configuração do cliente HTTP (API)
 ```
-├── src/
-│   ├── compoments/
-│   │   ├── Header
-│   │   ├── Footer
-│   │   ├── Logo
-│   │   ├── ProductListing
-│   │   ├── ProductCard
-│   │   └── ProductDetails
-│   └── pages/
-│   │   ├── HomePage
-│   │   ├── ProductViewPage
-│   │   └── ProductListingPage
-│   └── layouts/PageLayout.jsx
-│   └── services/index.js
-│   └── Routes/Paths.js
-│   └── style/GlobalStyles.jsx
-├── App.js
-└── index.js
 
-```
+---
 
-## Como Executar o Projeto Localmente
+## 3 - Funcionalidades Implementadas
+
+- **Página Inicial Modular (`Home`):** Organização por seções independentes alimentadas dinamicamente pelo contexto global de produtos.
+- **Carrossel Dinâmico (`CarouselBanner`):** Exibição automática dos destaques da loja com navegação controlada por estado.
+- **Vitrine de Produtos (`ProductListing` & `ProductCard`):** Listagem responsiva em grid com exibição limpa de imagem, título, avaliação por estrelas (`Rating`), cálculo automático de preço promocional e redirecionamento para detalhes (`/produto/:id`).
+- **Gerenciamento de Estado Global (`ProductContext`):** Sincronização automática entre produtos obtidos via API e novos itens cadastrados e persistidos no `localStorage`.
+
+## 4 - Arquitetura e Eficiência de Layout
+
+O projeto foi estruturado priorizando a manutenibilidade e a experiência do usuário:
+
+* **Reaproveitamento de Layout (`PageLayout`):** Utiliza o padrão de layout compartilhado com `<Outlet />` do React Router, mantendo o `Header` e o `Footer` fixos e evitando re-renderizações desnecessárias durante a navegação entre páginas.
+* **Componentização Reutilizável:** Criação de componentes modulares e configuráveis via props, como `<Gallery />` (usado tanto para o banner principal quanto para a vitrine de coleções em destaque), `<ProductCard />`, `<ProductListing />` e `<FooterInfo />`.
+* **Sistema de Roteamento e Tratamento de Erros:**
+  * Rotas principais configuradas (`/`, `/produtos`, `/produto/:id/:nome`).
+  * **Tratamento de Rotas Inexistentes (`*`):** Redirecionamento automático para uma página amigável de *Not Found* (`404`) com opção de retorno rápido à página inicial.
+  * **Tratamento de Funcionalidades Futuras (`/em-construcao`):** Ações como busca, cadastro, login e links institucionais redirecionam para uma tela informativa de *Serviço em Construção*, garantindo que o usuário nunca encontre links quebrados durante a navegação.
+
+## 5 - Como Executar o Projeto Localmente
 
 1. **Baixe e salve repositório:**
    ```bash
@@ -60,26 +79,11 @@ Interface web de e-commerce desenvolvida com **React** e **Vite**, utilizando **
 5. Acesse no navegador o endereço : `http://localhost:5173`.
 
 
-## Arquitetura e Eficiência de Layout
-
-O projeto foi estruturado priorizando a manutenibilidade e a experiência do usuário:
-
-* **Reaproveitamento de Layout (`PageLayout`):** Utiliza o padrão de layout compartilhado com `<Outlet />` do React Router, mantendo o `Header` e o `Footer` fixos e evitando re-renderizações desnecessárias durante a navegação entre páginas.
-* **Componentização Reutilizável:** Criação de componentes modulares e configuráveis via props, como `<Gallery />` (usado tanto para o banner principal quanto para a vitrine de coleções em destaque), `<ProductCard />`, `<ProductListing />` e `<FooterInfo />`.
-* **Sistema de Roteamento e Tratamento de Erros:**
-  * Rotas principais configuradas (`/`, `/produtos`, `/produto/:id/:nome`).
-  * **Tratamento de Rotas Inexistentes (`*`):** Redirecionamento automático para uma página amigável de *Not Found* (`404`) com opção de retorno rápido à página inicial.
-  * **Tratamento de Funcionalidades Futuras (`/em-construcao`):** Ações como busca, cadastro, login e links institucionais redirecionam para uma tela informativa de *Serviço em Construção*, garantindo que o usuário nunca encontre links quebrados durante a navegação.
 
 ---
 
-## Fonte de Dados e Preparação para Backend
 
-* **Arquitetura Pronta para API Externa / Backend:** A camada de serviços (`src/services`) e os componentes de listagem foram projetados seguindo o padrão REST utilizado por APIs de e-commerce como a **Fake Store API** (`fakestoreapi.com`). 
-
----
-
-## Próximos Passos (Roadmap)
+## 6 - Próximos Passos (Roadmap)
 
 As seguintes funcionalidades estão planejadas para implementação nas próximas etapas do desenvolvimento:
 
@@ -94,4 +98,4 @@ As seguintes funcionalidades estão planejadas para implementação nas próxima
 
 Para um entendimento completos da interação, acesse a documentação específicos do projeto:
 
-* [Documentação do frontend](./documentacao_frontend.md) — Guia passo a passo da organização e arquitetura da aplicação.
+* [Documentação do frontend](./documentacao-frontend-digital-store.pdf) — Guia passo a passo da organização e arquitetura da aplicação.
